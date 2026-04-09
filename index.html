@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">SPICE SPHERE - Indent Form</title>
+    <style>
+        :root {
+            --primary-navy: #001f3f;
+            --deep-navy: #00152b;
+            --accent-gold: #c5a059;
+            --bg-light: #e6e9f0;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --required-red: #d9534f;
+        }
+
+        /* Full Screen PPT Intro Overlay */
+        #intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-navy);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10000;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #intro-screen.exit {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .ppt-container {
+            text-align: center;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            animation: pptZoomIn 1.2s ease-out forwards;
+        }
+
+        .ppt-logo-circle {
+            width: 120px;
+            height: 120px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            font-weight: bold;
+            color: var(--primary-navy);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.4);
+        }
+
+        .ppt-title {
+            font-size: 5rem;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #ffffff, #c5a059);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ppt-subtitle {
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            margin: 30px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .loading-progress {
+            position: absolute;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gold);
+            animation: loadingMove 1.5s infinite linear;
+        }
+
+        @keyframes pptZoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes loadingMove {
+            from { left: -100%; }
+            to { left: 100%; }
+        }
+
+        /* Main Form Styling */
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; background-color: var(--bg-light); 
+            color: var(--text-dark);
+        }
+
+        .container { 
+            width: 210mm; 
+            min-height: 297mm; 
+            margin: 40px auto; 
+            background: #fff; 
+            padding: 30px 50px; 
+            border-radius: 8px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            box-sizing: border-box;
+            display: none; 
+            position: relative;
+            border-top: 15px solid var(--accent-gold);
+        }
+
+        .header { 
+            display: flex; justify-content: space-between; align-items: flex-start;
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 20px; margin-bottom: 30px; 
+        }
+
+        .header-title h1 { 
+            color: var(--primary-navy); 
+            margin: 0; font-size: 38px; font-weight: 900; 
+            letter-spacing: 2px;
+        }
+        
+        .header-title p { 
+            margin: 5px 0 0; 
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid var(--primary-navy);
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .field-row label {
+            font-weight: bold;
+            width: 120px;
+            color: var(--primary-navy);
+        }
+
+        .section-title {
+            background: var(--primary-navy);
+            color: white;
+            padding: 8px 15px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 30px; margin-bottom: 30px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary-navy);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .required-star {
+            color: var(--required-red);
+            margin-left: 2px;
+        }
+
+        input, textarea, select { 
+            width: 100%; padding: 10px; border: 1px solid #ddd; 
+            border-radius: 4px; font-size: 14px; box-sizing: border-box;
+            background: #fafafa;
+        }
+
+        input:focus { border-color: var(--accent-gold); outline: none; background: #fff; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { 
+            background: #f1f3f5; color: var(--primary-navy); padding: 12px; 
+            font-size: 12px; text-align: left; border: 1px solid #dee2e6; 
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        td { padding: 8px; border: 1px solid #eee; }
+
+        .btn-add {
+            background: #f1f1f1; border: 1px dashed #ccc;
+            width: 100%; padding: 12px; margin-top: 15px;
+            cursor: pointer; font-weight: bold; color: #666;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+        .btn-add:hover { background: #e9ecef; color: var(--primary-navy); border-color: var(--primary-navy); }
+
+        .reason-box {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff9f0;
+            border: 1px solid #ffeeba;
+            border-radius: 4px;
+        }
+
+        .signature-section {
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 80px; 
+            margin-top: 80px;
+            padding: 0 50px;
+        }
+
+        .sign-card {
+            text-align: center;
+        }
+
+        .sign-line {
+            border-top: 2px solid var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .sign-card p { margin: 0; font-size: 12px; font-weight: bold; color: var(--primary-navy); text-transform: uppercase; }
+
+        .action-bar {
+            position: fixed; bottom: 30px; right: 30px;
+            display: flex; gap: 10px;
+        }
+
+        .btn-print {
+            background: var(--accent-gold); color: white;
+            border: none; padding: 15px 35px; border-radius: 50px;
+            font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex; align-items: center; gap: 10px;
+            text-transform: uppercase;
+        }
+        .btn-print:hover { transform: translateY(-2px); background: #b08d4a; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { 
+                margin: 0; box-shadow: none; width: 100%; border-top: none;
+                display: block !important;
+            }
+            .no-print, .action-bar, #intro-screen { display: none !important; }
+            
+            input, textarea, select { 
+                border: 1px solid #000 !important; 
+                background: transparent !important; 
+                padding: 6px !important; 
+                appearance: none; 
+            }
+            
+            .required-star { display: none; }
+            th { background: #eee !important; color: black !important; -webkit-print-color-adjust: exact; }
+            .info-card, .reason-box { border: 1px solid #000 !important; background: transparent !important; }
+        }
+    </style>
+</head>
+<body onload="initApp()">
+
+    <!-- PowerPoint Intro Screen -->
+    <div id="intro-screen">
+        <div class="ppt-container">
+            <div class="ppt-logo-circle">I</div>
+            <h1 class="ppt-title">Spice Sphere</h1>
+            <p class="ppt-subtitle">Internal Indent System</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p style="font-size: 12px; opacity: 0.5;">Preparing Material Requisition Form...</p>
+        </div>
+    </div>
+
+    <form id="indentForm" onsubmit="event.preventDefault(); handlePrint();">
+        <div class="container" id="main-form">
+            <div class="header">
+                <div class="header-title">
+                    <h1>SPICE SPHERE</h1>
+                    <p>Material Indent Form (Internal Request)</p>
+                </div>
+                <div class="info-card">
+                    <div class="field-row">
+                        <label>INDENT NO: <span class="required-star">*</span></label>
+                        <input type="text" id="indentNumber" placeholder="Manual Entry" required style="font-weight: bold; width: 150px; border-bottom: 1px solid #ddd; background: transparent;" oninput="updateTitle()">
+                    </div>
+                    <div class="field-row">
+                        <label>DATE: <span class="required-star">*</span></label>
+                        <input type="date" id="indentDate" required style="border: none; background: transparent;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="input-group">
+                    <label>Requested By (Department/Kitchen) <span class="required-star">*</span></label>
+                    <input type="text" placeholder="Branch or Kitchen Section" required>
+                </div>
+                <div class="input-group">
+                    <label>Priority Level <span class="required-star">*</span></label>
+                    <select required>
+                        <option value="">Select Priority</option>
+                        <option>Normal</option>
+                        <option>Urgent</option>
+                        <option>Very Urgent (Emergency)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-title">Item Requirements</div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50px; text-align: center;">Sr.</th>
+                        <th>Item Description <span class="required-star">*</span></th>
+                        <th style="width: 120px;">Requested Qty <span class="required-star">*</span></th>
+                        <th style="width: 100px;">Unit <span class="required-star">*</span></th>
+                        <th style="width: 150px;">Available Stock</th>
+                    </tr>
+                </thead>
+                <tbody id="item-body">
+                    <tr>
+                        <td style="text-align: center;">1</td>
+                        <td><input type="text" placeholder="Material Name" required></td>
+                        <td><input type="number" step="0.01" placeholder="0.00" required></td>
+                        <td>
+                            <select required>
+                                <option value="">Select</option>
+                                <option>Kg</option><option>Nos</option><option>Liter</option>
+                                <option>Box</option><option>Packet</option>
+                            </select>
+                        </td>
+                        <td><input type="number" step="0.01" placeholder="Current Qty"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button type="button" class="btn-add no-print" onclick="addItem()">+ Click to Add More Items</button>
+
+            <div class="reason-box">
+                <div class="input-group">
+                    <label>Purpose of Request / Special Remarks</label>
+                    <textarea rows="2" placeholder="Explain why these items are needed..."></textarea>
+                </div>
+            </div>
+
+            <div class="signature-section">
+                <div class="sign-card">
+                    <div class="sign-line"></div>
+                    <p>Requested By</p>
+                    <small>(Chef)</small>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-line"></div>
+                    <p>Approved By</p>
+                    <small>(Store Incharge)</small>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px; text-align: center; color: #999; font-size: 11px; font-weight: 500; border-top: 1px solid #eee; padding-top: 10px;">
+                * This is an internal requisition document. Final supply is subject to stock availability.
+            </div>
+        </div>
+
+        <div class="action-bar no-print">
+            <button type="submit" class="btn-print">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 8px;">
+                    <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+                </svg>
+                Generate Indent
+            </button>
+        </div>
+    </form>
+
+    <script>
+        function initApp() {
+            document.getElementById('indentDate').valueAsDate = new Date();
+            setTimeout(() => {
+                const intro = document.getElementById('intro-screen');
+                intro.classList.add('exit');
+                setTimeout(() => {
+                    document.getElementById('main-form').style.display = 'block';
+                    intro.style.display = 'none';
+                }, 800);
+            }, 2000);
+        }
+
+        function updateTitle() {
+            const val = document.getElementById('indentNumber').value;
+            if(val.trim() !== "") {
+                document.title = "SPICE SPHERE - Indent - " + val;
+            } else {
+                document.title = "SPICE SPHERE - Indent Form";
+            }
+        }
+
+        function handlePrint() {
+            updateTitle();
+            window.print();
+        }
+
+        let rowCount = 1;
+        function addItem() {
+            rowCount++;
+            const tbody = document.getElementById('item-body');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td style="text-align: center;">${rowCount}</td>
+                <td><input type="text" placeholder="Material Name" required></td>
+                <td><input type="number" step="0.01" placeholder="0.00" required></td>
+                <td>
+                    <select required>
+                        <option value="">Select</option>
+                        <option>Kg</option><option>Nos</option><option>Liter</option>
+                        <option>Box</option><option>Packet</option>
+                    </select>
+                </td>
+                <td><input type="number" step="0.01" placeholder="Current Qty"></td>
+            `;
+            tbody.appendChild(newRow);
+        }
+    </script>
+</body>
+</html>
